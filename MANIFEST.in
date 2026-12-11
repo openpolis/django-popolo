@@ -3,3 +3,4 @@ include LICENSE
 include README.rst
 recursive-include popolo/static *
 recursive-include popolo/templates *
+recursive-include popolo/locale *

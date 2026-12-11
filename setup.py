@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-from setuptools import setup
+from setuptools import find_namespace_packages, setup
 
 import popolo
 
@@ -8,7 +8,9 @@ setup(
     version=popolo.__version__,
     author="Guglielmo Celata",
     author_email="guglielmo@openpolis.it",
-    packages=["popolo"],
+    # tutti i sottopacchetti (behaviors, migrations, management, utils, tests): con il solo "popolo" un'installazione
+    # non modificabile (pip senza -e, uv) restava senza modelli di base, migrazioni e comandi
+    packages=find_namespace_packages(include=["popolo", "popolo.*"]),
     include_package_data=True,
     url='https://gitlab.depp.it/openpolis/django-popolo',
     project_urls={
