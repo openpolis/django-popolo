@@ -39,9 +39,10 @@ mirror_to_github:
     - git config --global user.name "${GITHUB_USERNAME}"
     - git config --global user.email "${GITHUB_EMAIL}"
     - git remote add github https://${GITHUB_TOKEN}@github.com/openpolis/django-popolo.git
-    - git checkout -B master
-    - git push github master --force
+    # il ramo si spinge solo dalle pipeline di main: in quelle dei tag HEAD è il commit del tag,
+    # e spingerlo come ramo lo riporterebbe indietro
+    - if [ -n "$CI_COMMIT_BRANCH" ]; then git push github HEAD:refs/heads/main --force; fi
     - git push github --force --tags
   only:
-    - master
+    - main
     - tags
