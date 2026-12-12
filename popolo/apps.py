@@ -6,8 +6,12 @@ class PopoloConfig(AppConfig):
     Default "popolo" app configuration.
     """
 
+    default = True  # al posto di default_app_config, tolto in Django 4.1: apps.py ha due configurazioni
     name = "popolo"
     verbose_name = "Popolo"
+    # le chiavi primarie restano AutoField (int): con BigAutoField come DEFAULT_AUTO_FIELD del progetto
+    # Django genererebbe migrazioni che cambiano il tipo di tutte le chiavi
+    default_auto_field = "django.db.models.AutoField"
 
     def ready(self):
         from popolo import admin
@@ -23,6 +27,8 @@ class PopoloNoAdminConfig(PopoloConfig):
 
     Useful in tests.
     """
+
+    default = False  # altrimenti eredita default = True e Django trova due configurazioni predefinite
 
     def ready(self):
         from popolo import signals

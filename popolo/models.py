@@ -6,7 +6,7 @@ from django.contrib.contenttypes.fields import GenericRelation
 from django.contrib.gis.db import models
 from django.core.validators import RegexValidator
 from django.db.models import Q, Index, F
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 from model_utils import Choices
 from popolo.behaviors.models import Permalinkable, Timestampable, Dateframeable, GenericRelatable
 from popolo.managers import HistoricAreaManager
@@ -2227,7 +2227,7 @@ class Language(models.Model):
     )
 
     def __str__(self) -> str:
-        return f"{self.name} ({ self.iso639_1_code})"
+        return f"{self.name} ({self.iso639_1_code})"
 
 
 class KeyEventRel(GenericRelatable, models.Model):

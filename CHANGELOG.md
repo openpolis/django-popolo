@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Changed
 - internal areas added to choices in Area and AreaRelationship models
+- Django 3.2, 4.2 e 5.2 (`django>=3.2,<6`), Python 3.8-3.12; `django-model-utils<6`
+- `gettext_lazy` al posto di `ugettext_lazy`, `re_path` al posto di `django.conf.urls.url`
+- `default_app_config` tolto (Django 4.1 non lo legge più): `PopoloConfig` ha `default = True`
+- `PopoloConfig.default_auto_field = AutoField`: le chiavi restano intere anche in progetti con `BigAutoField`
+
+### Added
+- migrazione `0007_m2m_through_fields`, solo di stato e senza SQL: Django 5.1+ scrive `through_fields` nei ManyToMany
+- `test_settings.py` con PostGIS (variabili `POPOLO_TEST_DB_*`) per lanciare i test: `make test`
 
 
 ## [3.0.3]

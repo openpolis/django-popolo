@@ -24,15 +24,15 @@ setup(
         "Intended Audience :: Developers",
         "Programming Language :: Python",
         "Programming Language :: Python :: 3 :: Only",
-        "Programming Language :: Python :: 3.5",
-        "Programming Language :: Python :: 3.6",
-        "Programming Language :: Python :: 3.7",
         "Programming Language :: Python :: 3.8",
         "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
         "Framework :: Django",
-        "Framework :: Django :: 1.11",
-        "Framework :: Django :: 2.2",
         "Framework :: Django :: 3.2",
+        "Framework :: Django :: 4.2",
+        "Framework :: Django :: 5.2",
         "License :: OSI Approved :: GNU Affero General Public License v3",
         "Development Status :: 4 - Beta",
         "Operating System :: OS Independent",
@@ -40,11 +40,12 @@ setup(
     long_description=open("./README.md").read(),
     long_description_content_type="text/markdown",
     zip_safe=False,
+    python_requires=">=3.8",
     install_requires=(
         # Package requirements (pin major versions)
-        "django<3.3",  # Django 3.2 LTS - https://github.com/django/django
+        "django>=3.2,<6",  # Django 3.2, 4.2 e 5.2 LTS - https://github.com/django/django
         "django-autoslug<2",  # https://github.com/justinmayer/django-autoslug
-        "django-model-utils<5",  # https://github.com/jazzband/django-model-utils
+        "django-model-utils<6",  # https://github.com/jazzband/django-model-utils
     ),
     extras_require={
         "test": (

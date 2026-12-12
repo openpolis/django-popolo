@@ -2,7 +2,7 @@ from django.apps import apps
 from django.db import IntegrityError
 from django.db.models import Model
 from django.db.models.signals import pre_save, post_save
-from django.utils.translation import ugettext_lazy as _
+from django.utils.translation import gettext_lazy as _
 
 from popolo.behaviors.models import Dateframeable
 from popolo.models import Organization, Person, Membership, Ownership, OriginalEducationLevel, Post, Area, KeyEvent
